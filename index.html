@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Tracker Kuliah v2 — REST API</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header-row">
+            <div>
+                <h1>Task Tracker Kuliah <span class="badge">v2 · REST API</span></h1>
+                <p class="subtitle">Tersambung ke Mock REST API dengan async/await &amp; Fetch API</p>
+            </div>
+            <div class="mode-control">
+                <label for="apiMode">Jaringan:</label>
+                <select id="apiMode">
+                    <option value="normal">Normal</option>
+                    <option value="lambat">Lambat</option>
+                    <option value="offline">Offline</option>
+                </select>
+                <button type="button" id="btnRefresh" title="Muat ulang dari server">↻</button>
+            </div>
+        </div>
+
+        <form id="formTugas">
+            <input
+                type="text"
+                id="judulTugas"
+                placeholder="Judul tugas (min. 3 karakter)"
+                autocomplete="off"
+            >
+            <select id="mataKuliah">
+                <option value="">Memuat mata kuliah...</option>
+            </select>
+            <input type="date" id="deadline">
+            <button type="submit" id="btnTambah">Tambah</button>
+        </form>
+        <p id="formError" class="form-error" aria-live="polite"></p>
+
+        <div class="toolbar">
+            <div class="filter">
+                <button type="button" id="semua" class="filter-btn active" data-filter="semua">Semua</button>
+                <button type="button" id="aktif" class="filter-btn" data-filter="aktif">Aktif</button>
+                <button type="button" id="selesai" class="filter-btn" data-filter="selesai">Selesai</button>
+            </div>
+            <input
+                type="search"
+                id="cariTugas"
+                placeholder="Cari tugas..."
+                autocomplete="off"
+            >
+            <p id="jumlahTugas">0 tugas aktif</p>
+        </div>
+
+        <ul id="daftarTugas"></ul>
+    </div>
+
+    <!-- Mock REST API harus dimuat sebelum app.js -->
+    <script src="mock-api.js" defer></script>
+    <script src="app.js" defer></script>
+</body>
+
+</html>
